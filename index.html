@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typing Practice Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="theme-toggle">
+      <button id="modeToggle" class="icon">🌙</button>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- Authentication removed: login modal and login page removed -->
+    <main class="app">
+      <div class="card">
+        <header class="card-header">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h1>Typing Master Pro</h1>
+              <p class="sub">Test, practice and play — track your progress.</p>
+            </div>
+            <div class="user-area">
+              <span id="welcome" class="small">Welcome</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="home">Home</button>
+          <button class="tab" data-tab="test">Typing Test</button>
+          <button class="tab" data-tab="games">Games</button>
+          <button class="tab" data-tab="history">History</button>
+          
+        </nav>
+
+        <section id="home" class="tab-panel">
+          <h2>Typing Master Pro</h2>
+          <p class="lead">Practice, play and track your typing progress with fun mini-games and detailed stats.</p>
+          <div class="home-actions">
+            <button id="gotoTest" class="btn primary">Start Typing Test</button>
+            <button id="gotoBubble" class="btn">Bubble Game</button>
+            <button id="gotoFalling" class="btn">Falling Words</button>
+            <button id="gotoSpeed" class="btn">Speed Challenge</button>
+          </div>
+        </section>
+
+        <section id="test" class="tab-panel hidden">
+          <div class="controls grid">
+            <div class="control-block">
+              <h4>Mode</h4>
+              <select id="modeSelect">
+                <option value="time">Time-based</option>
+                <option value="words">Word-based</option>
+              </select>
+            </div>
+
+            <div class="control-block">
+              <h4>Options</h4>
+              <div id="options" class="options">
+                <!-- dynamic -->
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h4>Live</h4>
+              <div class="live">Time: <span id="time">0</span>s</div>
+              <div class="live">WPM: <span id="liveWpm">0</span></div>
+            </div>
+          </div>
+
+          <div class="paragraph-wrap big">
+            <div id="paragraph" class="paragraph" aria-live="polite"></div>
+          </div>
+
+          <div class="typing-area">
+            <textarea id="input" placeholder="Start typing..." disabled></textarea>
+          </div>
+
+          <div class="actions">
+            <button id="startBtn" class="btn primary">Start</button>
+            <button id="restartBtn" class="btn">Restart</button>
+            <button id="focusBtn" class="btn">Focus Mode</button>
+          </div>
+
+          <div id="results" class="results hidden">
+            <h2>Results</h2>
+            <div class="result-cards">
+              <div class="result-card"><div class="label">WPM</div><div id="wpm" class="value">0</div></div>
+              <div class="result-card"><div class="label">Accuracy</div><div id="accuracy" class="value">0%</div></div>
+              <div class="result-card"><div class="label">Characters</div><div id="chars" class="value">0</div></div>
+              <div class="result-card"><div class="label">Mistakes</div><div id="mistakes" class="value">0</div></div>
+            </div>
+            <div id="performance" class="performance">Beginner</div>
+          </div>
+        </section>
+
+        <section id="games" class="tab-panel hidden">
+          <h3>Games</h3>
+          <div class="games-grid">
+            <div class="game-card"><h4>Bubble Typing</h4><p>Type the words before bubbles pop.</p><button class="play-game btn" data-game="bubble">Play</button></div>
+            <div class="game-card"><h4>Falling Words</h4><p>Catch and type falling words.</p><button class="play-game btn" data-game="falling">Play</button></div>
+            <div class="game-card"><h4>Speed Challenge</h4><p>Short high-speed timed challenge.</p><button class="play-game btn" data-game="speed">Play</button></div>
+          </div>
+          <div id="gameArea" class="game-area"></div>
+        </section>
+
+        <section id="history" class="tab-panel hidden">
+          <h3>History</h3>
+          <div id="historyList" class="history"></div>
+        </section>
+
+        
+
+        <footer class="card-footer">Made with ♥ — Minimal & Professional</footer>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
